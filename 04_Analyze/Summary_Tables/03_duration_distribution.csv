@@ -1,0 +1,11 @@
+member_casual,duration_category,rides,percentage
+casual,10-20 min,627301,29.22
+casual,20-30 min,247044,11.51
+casual,30-60 min,207503,9.67
+casual,60+ min,89145,4.15
+casual,Under 10 min,975645,45.45
+member,10-20 min,1094227,28.16
+member,20-30 min,335831,8.64
+member,30-60 min,184714,4.75
+member,60+ min,25361,0.65
+member,Under 10 min,2245700,57.79

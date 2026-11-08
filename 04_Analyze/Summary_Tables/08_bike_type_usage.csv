@@ -1,0 +1,5 @@
+rideable_type,member_casual,rides,percentage
+classic_bike,casual,607938,28.32
+classic_bike,member,1277898,32.89
+electric_bike,casual,1538700,71.68
+electric_bike,member,2607935,67.11

@@ -1,0 +1,29 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Original and cleaned data
+Original_Data/
+03_Process/Cleaned_Data/
+
+# Tableau temporary files
+*.twbr
+
+# Windows temporary files
+desktop.ini
+Thumbs.db
+
+# Secrets and credentials
+.env
+.env.*
+
+# Large Dashboard CSV
+05_Share/Dashboard_Data/cyclistic_tableau_ready.csv
