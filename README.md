@@ -1,156 +1,157 @@
-# Cyclistic Bike-Share Analysis Case Study
+<div align="center">
 
-## 1. Project Overview and Business Problem
+# Cyclistic Bike-Share Analysis
+### A data-driven comparison of annual members and casual riders in Chicago
 
-**Cyclistic** is a fictional bike-share company operating in Chicago with a fleet of 5,824 geotracked bicycles and a network of 692 docking stations. This project serves as the capstone case study for the **Google Data Analytics Professional Certificate** (*Case Study 1: How does a bike-share navigate speedy success?*).
+**Google Data Analytics case study · August 2025–July 2026 · 6,032,471 validated trips**
 
-### Business Problem
+[Analysis summary](04_Analyze/analysis_summary.md) · [Recommendations](06_Act/recommendations.md) · [Dashboard previews](05_Share/Exports/)
 
-Cyclistic offers flexible pricing plans consisting of single-ride passes, full-day passes (**casual riders**), and annual subscriptions (**annual members**). In the case study scenario, Cyclistic’s finance analysts have concluded that annual members are significantly more profitable than casual riders. Rather than targeting all-new customers, the Director of Marketing (**Lily Moreno**) aims to maximize future growth by converting existing casual riders—who are already aware of Cyclistic—into annual members. To design an evidence-based conversion strategy, the marketing analytics team must analyze historical trip logs to understand how annual members and casual riders use Cyclistic bikes differently.
-
----
-
-## 2. Project Objectives and Key Questions
-
-### Primary Objective
-
-Analyze 12 consecutive months of historical trip data (**August 2025 – July 2026**) to identify behavioral differences between annual members and casual riders, communicate those findings through interactive Tableau dashboards, and deliver three prioritized, data-driven marketing recommendations to support membership conversion.
-
-### Primary Business Question
-
-> **"How do annual members and casual riders use Cyclistic bikes differently?"**
-
-### Supporting Analysis Questions
-
-1. How many recorded trips does each customer group account for, and what is each group's share of total trips?
-2. How do mean and median trip durations differ between the groups?
-3. How does usage differ by day of the week and between weekdays and weekends?
-4. At which hours does each group take the most trips?
-5. How does usage vary across months and seasons within the selected year?
-6. How does bicycle-type usage (`electric_bike` vs. `classic_bike`) differ between the groups?
-7. Is station-level data complete enough to support unbiased geographic comparisons?
+</div>
 
 ---
 
-## 3. Tools and Technologies Used
+## Project at a glance
 
-* **Python (Pandas, NumPy, Jupyter Notebook):** Data ingestion, merging 12 monthly CSV files, data cleaning, validation gates, feature engineering, descriptive statistical analysis, and preparing Tableau-ready datasets.
-* **Tableau Public:** Interactive data visualization, behavioral and temporal dashboards (`Dashboard 1` and `Dashboard 2`), and executive visual storytelling.
-* **Markdown & Git/GitHub:** Structured project documentation across all six analytical phases, quality assurance checklists, data cleaning logs, and version control.
+Cyclistic is a fictional Chicago bike-share company in the Google Data Analytics Professional Certificate case study. This project investigates how annual members and casual riders use its bikes differently, then turns the observed differences into testable marketing proposals.
 
----
+The analysis uses **recorded trips—not unique customers**. It is descriptive: trip timing and duration can inform hypotheses, but do not establish riders’ trip purpose, motivations, profitability, or likelihood of responding to an offer.
 
-## 4. Project Workflow
+| Scope | Result |
+| --- | --- |
+| Analysis period | August 1, 2025–July 31, 2026 |
+| Combined raw records | 6,037,968 trips across 14 columns |
+| Cleaned analysis dataset | 6,032,471 trips across 19 columns |
+| Groups compared | `member` and `casual` |
+| Visual deliverables in this repository | 2 Tableau dashboards, 2 PNG previews, and 1 packaged Tableau workbook |
 
-This project is organized around the six phases of the Google Data Analytics framework:
+## Business question
 
-* **[`01_Ask`](./01_Ask/):** Defined the business task, key stakeholders (Lily Moreno, the Marketing Analytics Team, and the Executive Team), supporting questions, and analytical boundaries in [`ask_notes.md`](./01_Ask/ask_notes.md).
-* **[`02_Prepare`](./02_Prepare/):** Combined 12 monthly raw CSV files (`6,037,968` records across `14` columns) and conducted initial schema, data-type, duplicate, and missing-value exploration in [`01_data_exploration.ipynb`](./02_Prepare/01_data_exploration.ipynb).
-* **[`03_Process`](./03_Process/):** Executed a reproducible cleaning pipeline in [`02_data_cleaning.ipynb`](./03_Process/02_data_cleaning.ipynb) and documented every transformation and exclusion rule in [`cleaning_log.md`](./03_Process/cleaning_log.md). Converted timestamps, removed `5,497` invalid or out-of-scope rows (`0.09%` of raw volume), and engineered `5` analytical columns (`ride_length`, `day_of_week`, `month`, `hour`, `season`), producing `6,032,471` validated records across `19` columns.
-* **[`04_Analyze`](./04_Analyze/):** Verified the cleaned dataset through an analytical validation gate and ran descriptive and within-group comparative analyses in [`04_analysis.ipynb`](./04_Analyze/04_analysis.ipynb), with findings recorded in [`analysis_notes.md`](./04_Analyze/analysis_notes.md), [`analysis_summary.md`](./04_Analyze/analysis_summary.md), and [`Summary_Tables/`](./04_Analyze/Summary_Tables/).
-* **[`05_Share`](./05_Share/):** Prepared the visualization dataset ([`cyclistic_tableau_ready.csv`](./05_Share/Dashboard_Data/cyclistic_tableau_ready.csv)) via [`05_share_data_prep.ipynb`](./05_Share/05_share_data_prep.ipynb), documented visual design rules in [`share_notes.md`](./05_Share/share_notes.md), verified output accuracy with [`qa_checklist.md`](./05_Share/qa_checklist.md), and exported dashboard visuals to [`Exports/`](./05_Share/Exports/).
-* **[`06_Act`](./06_Act/):** Translated empirical findings into three prioritized marketing recommendations, budget-saving guardrails, opportunity-sizing scenarios, a strategic risk register, a data engineering roadmap, and a 90-day implementation plan in [`act_recommendations.md`](./06_Act/act_recommendations.md).
+> **How do annual members and casual riders use Cyclistic bikes differently?**
 
----
+Supporting questions examine ride volume, trip duration, day-of-week and weekday/weekend patterns, hourly and seasonal usage, bicycle type, and whether station information is complete enough for fair geographic comparisons.
 
-## 5. Dataset Description and Time Period
+The case-study scenario frames annual membership growth as a marketing goal. The project does not independently test the financial premise that annual members are more profitable; fare, pass-type, and customer-level data are not included in the analysis.
 
-* **Data Source & License:** Public historical bike-share trip data provided by **Motivate International Inc.** under its public data license.
-* **Analysis Period:** 12 consecutive months from **August 1, 2025 through July 31, 2026**.
-* **Data Volume & Cleaning Summary:**
-  * **Initial Raw Dataset:** `6,037,968` records (`14` columns) combined from 12 monthly CSV files (stored locally in `Original_Data/`, excluded from GitHub via `.gitignore`).
-  * **Records Removed (`5,497` total / `0.09%`):**
-    * `128` records outside the target analysis period (July 2025)
-    * `35` duplicate `ride_id` records
-    * `29` records with negative trip durations (`ended_at < started_at`)
-    * `5,305` extreme outlier trips exceeding 24 hours (`> 1,440` minutes)
-  * **Final Validated Dataset:** **`6,032,471` valid trips** (`19` columns) used across all `04_Analyze`, `05_Share`, and `06_Act` deliverables (full cleaned dataset stored locally in `03_Process/Cleaned_Data/`, excluded from GitHub via `.gitignore`).
-* **Core Variables:**
-  * *Original Fields:* `ride_id`, `rideable_type` (`electric_bike`, `classic_bike`), `started_at`, `ended_at`, `start_station_name`, `start_station_id`, `end_station_name`, `end_station_id`, `start_lat`, `start_lng`, `end_lat`, `end_lng`, `member_casual` (`member`, `casual`).
-  * *Engineered Fields:* `ride_length` (in minutes), `day_of_week`, `month`, `hour`, `season` (`Spring`, `Summer`, `Fall`, `Winter`).
+## Key findings
 
----
+All percentages below are **within each rider group** unless stated otherwise. This makes behavior easier to compare despite members accounting for more total trips. Figures are from the published analysis summary tables and are rounded as reported.
 
-## 6. Key Findings and Business Recommendations
+| Measure | Annual members | Casual riders | What the data shows |
+| --- | ---: | ---: | --- |
+| Recorded trips | 3,885,833 (64.42% of all trips) | 2,146,638 (35.58%) | Members generated the larger share of trip volume; casual trips remain a substantial part of activity. |
+| Mean trip duration | 12.01 min | 18.26 min | Casual trips averaged about 52% longer. |
+| Median trip duration | 8.57 min | 11.03 min | The difference is also present at the median, not just in the mean. |
+| Trips under 10 minutes | 57.79% | 45.45% | Short trips made up a larger portion of member trips. |
+| Trips over 30 minutes | 5.40%* | 13.82% | Long trips formed a notably larger share of casual trips. |
+| Weekend share | 23.41% | 37.86% | Casual usage was more weekend-concentrated; member trips were more weekday-concentrated. |
+| Summer share | 36.48% | 46.69% | Casual trips were more concentrated in Summer. Winter accounted for 4.37% of casual trips versus 9.92% of member trips. |
+| Electric-bike share | 67.11% | 71.68% | Both groups used electric bikes for most trips; the between-group difference is a supporting, not standalone, insight. |
 
-### Summary of Behavioral Findings (`n = 6,032,471` Validated Trips)
+**Temporal pattern:** Member trip counts concentrate on weekday commute-time windows, especially around 8 a.m. and 4–5 p.m. The top day-hour counts include weekday member rides at 5 p.m.; casual trip counts peak on Saturday afternoon, especially around 3 p.m. These are observed trip-start patterns, not evidence of trip purpose or advertising receptivity.
 
-To prevent the larger volume of member trips (`64.42%`) from obscuring behavioral patterns among casual riders (`35.58%`), comparisons use **within-group percentage distributions**:
+**Bike-type variation:** The analysis reports casual classic-bike trips averaging 29.00 minutes, compared with 14.01 minutes for casual electric-bike trips. The over-30-minute share is 25.34% for casual classic-bike trips and 9.27% for casual electric-bike trips. These subgroup results are documented in the Phase 6 report and Tableau QA notes.
 
-| Analytical Dimension | Annual Members | Casual Riders | Key Behavioral Difference |
-| :--- | :--- | :--- | :--- |
-| **Total Recorded Trips** | **3,885,833** (`64.42%`) | **2,146,638** (`35.58%`) | Members drive baseline volume; casual trips represent a large targetable pool. |
-| **Mean Ride Duration** | **12.01 mins** | **18.26 mins** | Casual trips are **52.04% longer** on average (`29.00 mins` on classic bikes vs. `14.01 mins` on electric bikes). |
-| **Median Ride Duration** | **8.57 mins** | **11.03 mins** | Confirms longer casual duration is structural, not solely driven by extreme outliers. |
-| **Long Trips (`> 30 Mins`)** | **5.40%** *(5.41% in Tableau\*\*)* | **13.82%** | Casual riders take `> 30 min` trips at **>2.5x** the member rate (`25.34%` on classic bikes). |
-| **Short Trips (`< 10 Mins`)** | **57.79%** | **45.45%** | Members rely more heavily on short, sub-10-minute point-to-point trips. |
-| **Weekday vs. Weekend Share** | **76.59%** Weekday / **23.41%** Weekend | **62.14%** Weekday / **37.86%** Weekend | Casual usage shifts substantially toward weekends (`42.11%` weekend share on classic bikes). |
-| **Peak Riding Windows** | **Weekdays: 7–9 AM & 4–5 PM** | **Weekends: 12 PM – 5 PM** | Members follow bimodal weekday peaks; casual rides peak on Saturday and Sunday afternoons. |
-| **Seasonal Distribution** | **36.48%** Summer / **9.92%** Winter | **46.69%** Summer / **4.37%** Winter | Nearly half of all casual rides occur in Summer; Winter casual share drops to `4.37%`. |
-| **Bicycle Type Split** | **67.11%** Electric / **32.89%** Classic | **71.68%** Electric / **28.32%** Classic | Both groups favor electric bikes (`68.74%` of total fleet rides), with casual riders `4.57` percentage points higher. |
+\* The Python summary table reports 5.40% for member trips over 30 minutes; Tableau displays 5.41% after percentage rounding. The discrepancy is noted in the project’s reconciliation notes and does not change the direction of the comparison. See [Phase 6 technical appendix](06_Act/recommendations.md#10-technical-appendix-data-audit--stage-reconciliation-log).
 
-*\*Note on `5.40%` vs. `5.41%` Member Long-Duration Share: Python summary outputs in [`04_Analyze/`](./04_Analyze/) report `5.40%` for member trips exceeding 30 minutes, whereas Tableau's 100% stacked bar chart in Dashboard 1 displays `5.41%` alongside `94.59%` (`<= 30 Mins`) due to two-decimal display rounding so the stacked bar totals `100.00%`.*
+## Project workflow
 
-### Top 3 Prioritized Business Recommendations
+The project is organized using the six phases of the Google Data Analytics process:
 
-1. **Priority 1 – Synchronize Digital Acquisition Campaigns with Peak Summer Demand and Weekend Afternoon Windows:**
-   * **Action:** Concentrate paid digital marketing and in-app conversion prompts during the late-Spring ramp-up (`21.59%` casual share in Spring) and Summer peak (`46.69%` casual share), dayparted around **Saturday and Sunday afternoons (`12:00 PM – 5:00 PM`)** alongside a secondary weekday late-afternoon retargeting window (`4:00 PM – 6:00 PM`).
-2. **Priority 2 – Test Post-Ride "Long-Trip Cost-Savings Calculators" Targeting Casual Trips Exceeding 30 Minutes:**
-   * **Action:** Target the `13.82%` of casual trips lasting over 30 minutes (`25.34%` among classic-bike casual rides, where average duration reaches `29.00 minutes`) with an automated post-ride in-app comparison showing estimated annual membership savings.
-   * **Experimental Concept Note:** As part of this test, evaluate a proposed **24-hour ride-credit rollover** experiment (allowing eligible casual riders to apply a portion of a completed `> 30 min` trip charge toward an annual membership upgrade within 24 hours). Both the calculator and rollover credit are **proposed experimental concepts**, not existing Cyclistic features, and must be calibrated against Cyclistic's internal fare and overage schedules prior to launch.
-3. **Priority 3 – Leverage High Electric Bike Adoption as a Membership Upgrade Incentive:**
-   * **Action:** Capitalize on strong electric bike usage among casual riders (`71.68%` of casual trips, where `63.81%` occur on weekdays and `90.73%` finish in `<= 30 minutes`) by testing a 30-day e-bike unlock fee waiver or bonus-minute bundle upon annual membership signup.
+| Phase | Work completed | Project files |
+| --- | --- | --- |
+| **1. Ask** | Defined the business task, stakeholders, scope, analytical questions, and limits on what trip records can establish. | [`ask_notes.md`](01_Ask/ask_notes.md) |
+| **2. Prepare** | Combined and explored 12 monthly CSV files; reviewed schema, data types, missing values, duplicates, rider groups, and the available date range. | [`01_data_exploration.ipynb`](02_Prepare/01_data_exploration.ipynb) · [`prepare_summary.md`](02_Prepare/prepare_summary.md) |
+| **3. Process** | Converted timestamps, filtered records to the target period, removed duplicate ride IDs and invalid/extreme durations, retained short trips and station-missing records, then engineered time and duration fields. | [`02_data_cleaning.ipynb`](03_Process/02_data_cleaning.ipynb) · [`cleaning_log.md`](03_Process/cleaning_log.md) |
+| **4. Analyze** | Validated the cleaned data and compared counts, duration, duration bands, weekday/weekend, hourly, monthly, seasonal, and bicycle-type patterns. Station analysis was excluded from the primary story because station names/IDs are incomplete. | [`04_analysis.ipynb`](04_Analyze/04_analysis.ipynb) · [`analysis_summary.md`](04_Analyze/analysis_summary.md) · [`Summary_Tables/`](04_Analyze/Summary_Tables/) |
+| **5. Share** | Prepared a chunk-processed Tableau dataset locally, built a packaged workbook with two interactive dashboards and an executive story, and exported dashboard previews. | [`05_share_data_prep.ipynb`](05_Share/05_share_data_prep.ipynb) · [`share_notes.md`](05_Share/share_notes.md) · [`qa_checklist.md`](05_Share/qa_checklist.md) |
+| **6. Act** | Converted observed behavior into three prioritized marketing hypotheses, proposed tests and KPIs, spending guardrails, risks, data improvements, and an implementation roadmap. | [`recommendations.md`](06_Act/recommendations.md) |
 
-* **Budget-Saving Guardrails:**
-  * Avoid broad mass-market acquisition spend during Winter (when casual volume contracts to `4.37%` of annual casual rides, limiting maximum addressable reach).
-  * Defer station-specific physical signage campaigns until missing station names/IDs (`21.11%` start / `22.07%` end) are resolved via GPS coordinate spatial mapping.
+## Dataset and data preparation
 
-📄 *For complete strategic details, segment hypotheses, opportunity-sizing sensitivity tables, the strategic risk register, and the 90-day implementation roadmap, see [`06_Act/act_recommendations.md`](./06_Act/act_recommendations.md).*
+The project documentation describes the source as public historical trip data provided by **Motivate International Inc.** under its public data license. Twelve monthly files cover August 2025 through July 2026. Raw files are local inputs and are not committed to this repository.
 
----
+The combined input contained **6,037,968 records and 14 columns**. The cleaning log records the following exclusions:
 
-## 7. Interactive Tableau Visualizations
+| Cleaning action | Records removed |
+| --- | ---: |
+| Outside the target period (July 2025) | 128 |
+| Duplicate `ride_id` values | 35 |
+| Negative trip durations | 29 |
+| Durations greater than 24 hours | 5,305 |
+| **Total removed** | **5,497 (about 0.09%)** |
 
-The visual storytelling layer in [`05_Share/`](./05_Share/) consists of two interactive dashboards designed for non-technical marketing and executive stakeholders. Supporting files include the Tableau-ready dataset ([`cyclistic_tableau_ready.csv`](./05_Share/Dashboard_Data/cyclistic_tableau_ready.csv)), data preparation notebook ([`05_share_data_prep.ipynb`](./05_Share/05_share_data_prep.ipynb)), design notes ([`share_notes.md`](./05_Share/share_notes.md)), quality assurance log ([`qa_checklist.md`](./05_Share/qa_checklist.md)), and the packaged workbook in [`05_Share/Tableau/`](./05_Share/Tableau/) ([`Cyclistic Bike-Share Analysis (Aug 2025 - Jul 2026).twbx`](<./05_Share/Tableau/Cyclistic Bike-Share Analysis (Aug 2025 - Jul 2026).twbx>)).
+The resulting analysis dataset contains **6,032,471 trips and 19 columns**. Trips under one minute (160,902 records) were investigated and retained because they may be valid rides and were distributed relatively evenly between member and casual groups. Records with missing station fields were retained because station data was not needed for the primary rider-behavior analysis.
 
-### Dashboard 1: Cyclistic Rider Behavior Overview
+The workflow creates `ride_length` in minutes and derives `day_of_week`, `month`, `hour`, and `season`. Station names and IDs remain incomplete: the Analyze-phase checks report 21.11% missing for start station fields and 22.07% for end station fields. For that reason, station-level comparisons are not presented as primary findings.
 
-Compares total trip volume (`6,032,471` rides), customer group share (`64.42%` Member vs. `35.58%` Casual), mean and median ride durations, trip duration distribution (`<= 30 Mins` vs. `> 30 Mins`), and weekday versus weekend usage splits, with interactive filtering by bicycle type (`All`, `Electric Bike`, `Classic Bike`).
+### Data availability and reproducibility
 
-![Dashboard 1 - Cyclistic Rider Behavior Overview](./05_Share/Exports/dashboard_1_behavior_overview.png)
-*Figure 1: Dashboard 1 – Cyclistic Rider Behavior Overview (`./05_Share/Exports/dashboard_1_behavior_overview.png`).*
+The repository does **not** contain the raw monthly CSVs, the full cleaned CSV, or the Tableau-ready CSV. `.gitignore` excludes `Original_Data/`, `03_Process/Cleaned_Data/`, and `05_Share/Dashboard_Data/cyclistic_tableau_ready.csv`. The notebooks document the workflow but require those local data files to rerun. No Python dependency manifest is present in the repository.
 
-### Dashboard 2: When Do Riders Use Cyclistic?
+## Tableau dashboards
 
-Examines temporal riding patterns using within-group percentages, including hourly riding curves (highlighting bimodal weekday peaks for members at `7:00–9:00 AM` and `4:00–5:00 PM` versus midday/afternoon peaks for casual riders at `12:00–5:00 PM`), seasonal concentration (`46.69%` Summer casual share vs. `4.37%` Winter), and a Day × Hour heatmap showing Saturday and Sunday afternoon casual density.
+**There are two dashboards documented in the repository—not six.** The workbook and Share-phase notes identify the actual titles below. The packaged workbook is stored in GitHub; a Tableau Public URL for this project could not be verified, so no external interactive-view link is claimed. Open the packaged workbook in Tableau to explore its filters and dashboards.
 
-![Dashboard 2 - When Do Riders Use Cyclistic?](./05_Share/Exports/dashboard_2_temporal_patterns.png)
-*Figure 2: Dashboard 2 – When Do Riders Use Cyclistic? (`./05_Share/Exports/dashboard_2_temporal_patterns.png`).*
+1. **Cyclistic Rider Behavior Overview** — compares trip totals and rider share, average duration, duration bands, and weekday/weekend usage. [View PNG preview](05_Share/Exports/dashboard_1_behavior_overview.png).
+2. **When Do Riders Use Cyclistic?** — compares hourly, seasonal, and day-by-hour patterns. [View PNG preview](05_Share/Exports/dashboard_2_temporal_patterns.png).
 
----
+[Download the packaged Tableau workbook](05_Share/Tableau/Cyclistic%20Bike-Share%20Analysis%20%28Aug%202025%20-%20Jul%202026%29.twbx) · [Share notes and dashboard details](05_Share/share_notes.md) · [Visualization QA checklist](05_Share/qa_checklist.md)
 
-## 8. Repository Structure
+The Share documentation describes eight worksheets, two dashboards, and an executive story within the workbook. The repository itself contains **two static dashboard image exports**. No other dashboard titles or working external Tableau view links are provided in the tracked project files.
 
-The tree below reflects the published structure of the repository on GitHub:
+## Phase 6: Final Strategic Recommendations
+
+The recommendations below are proposals based on observed trip patterns; they are not results of completed marketing experiments.
+
+1. **Align digital acquisition tests with high casual-ride periods.** The report proposes testing campaign timing around the Spring-to-Summer ramp-up and weekend afternoons, when casual rides are more concentrated. Evaluate conversion and acquisition cost in a controlled test rather than assuming ride peaks are effective ad windows.
+2. **Test a post-ride cost comparison for long casual trips.** Casual trips over 30 minutes represent 13.82% of casual trips; the share is 25.34% among casual classic-bike trips. The report proposes a post-ride savings calculator and discusses a ride-credit rollover as an experimental concept, subject to fare rules and revenue-cannibalization checks.
+3. **Test an electric-bike membership offer.** Electric bikes account for 71.68% of casual trips. The report proposes testing an e-bike-related membership incentive and measuring offer redemption and subsequent retention; the current trip data cannot establish customer preference independent of fleet availability.
+
+**Guardrails:** The Phase 6 report advises against broad Winter acquisition spending based solely on annual ride volume and recommends deferring station-specific physical signage until geographic coverage is improved. It also recommends collecting fare/pass-type detail and privacy-safe repeat-customer measures before sizing unique-customer conversion opportunities.
+
+See the complete [Phase 6 strategic recommendations and action plan](06_Act/recommendations.md) for supporting evidence, segment hypotheses, proposed experiments and KPIs, opportunity-sizing scenarios, a risk register, a data-enhancement roadmap, and a 90-day plan. Scenario sizes in that report are modeled ride-level responses—not confirmed unique customers or membership conversions.
+
+## Tools and skills demonstrated
+
+**Tools evidenced in project files:** Python, Pandas, NumPy, Jupyter Notebook, Tableau, Markdown, and Git/GitHub. The analysis notebook also imports Matplotlib; the documented executive visualization deliverable is the Tableau workbook and its dashboard exports.
+
+**Portfolio skills demonstrated:**
+
+- Translating a business question into measurable, bounded analytical questions.
+- Exploring and validating multi-month trip data, including missingness, duplicate identifiers, date ranges, and duration outliers.
+- Documenting cleaning choices and retaining potentially valid short trips rather than applying an arbitrary cutoff.
+- Engineering temporal features and comparing group-normalized distributions.
+- Communicating findings with summary tables, Tableau dashboards, QA notes, and stakeholder-oriented recommendations.
+- Distinguishing observed data from interpretation, hypotheses, limitations, and proposed experiments.
+
+## Repository map
 
 ```text
-Cyclistic_Case_Study/
-│
+.
 ├── 01_Ask/
 │   └── ask_notes.md
 ├── 02_Prepare/
-│   └── 01_data_exploration.ipynb
+│   ├── 01_data_exploration.ipynb
+│   └── prepare_summary.md
 ├── 03_Process/
 │   ├── 02_data_cleaning.ipynb
 │   └── cleaning_log.md
 ├── 04_Analyze/
 │   ├── Summary_Tables/
+│   │   ├── 01_user_type_overview.csv
+│   │   ├── 02_duration_summary.csv
+│   │   ├── 03_duration_distribution.csv
+│   │   ├── 04_weekend_weekday.csv
+│   │   ├── 05_hourly_usage.csv
+│   │   ├── 06_monthly_usage.csv
+│   │   ├── 07_seasonal_usage.csv
+│   │   ├── 08_bike_type_usage.csv
+│   │   └── 09_top_day_hour_patterns.csv
 │   ├── 04_analysis.ipynb
 │   ├── analysis_notes.md
 │   └── analysis_summary.md
 ├── 05_Share/
-│   ├── Dashboard_Data/
-│   │   └── cyclistic_tableau_ready.csv
 │   ├── Exports/
 │   │   ├── dashboard_1_behavior_overview.png
 │   │   └── dashboard_2_temporal_patterns.png
@@ -160,28 +161,30 @@ Cyclistic_Case_Study/
 │   ├── qa_checklist.md
 │   └── share_notes.md
 ├── 06_Act/
-│   └── act_recommendations.md
+│   └── recommendations.md
 ├── .gitignore
-├── cyclistic_case_study_readme.md
 └── README.md
 ```
 
-> **Note on Excluded Local Directories (`.gitignore`):** To comply with repository size limits and environment best practices, the local virtual environment (`.venv/`), raw monthly CSV files (`Original_Data/`), full row-level cleaned dataset (`03_Process/Cleaned_Data/`), and local working portfolio assets (`Portfolio/`) are excluded from the published GitHub repository via [`.gitignore`](./.gitignore) and are not downloadable from this repository.
+The local data directories `Original_Data/`, `03_Process/Cleaned_Data/`, and `05_Share/Dashboard_Data/` are excluded from Git; they are not shown as published repository folders. The Tableau-ready CSV is generated by the Share notebook but is not tracked.
 
----
+## Limitations and interpretation
 
-## 9. Project Limitations and Assumptions
+- **Trips are not unique people.** Public trip records do not identify individual riders, so trip totals and modeled responses must not be interpreted as unique customers or conversions.
+- **Usage patterns do not prove purpose or motivation.** Commuting, leisure, tourism, and responsiveness to marketing cannot be inferred conclusively from timestamps alone.
+- **No fare or pass-type detail.** The analysis cannot calculate actual profitability or savings; the business premise about member value comes from the case-study scenario. Casual single-ride and full-day pass customers are not separated.
+- **Station coverage is incomplete.** Missing station names and IDs could bias a comparison limited to records with known stations.
+- **One-year window.** The analysis captures one annual cycle but cannot establish that the same seasonal patterns recur in other years.
+- **Descriptive analysis only.** Proposed campaigns, offers, and expected responses require controlled tests and operational/pricing validation.
 
-* **Recorded Trips vs. Unique Customers (Privacy Constraint):** Public data-privacy rules prohibit access to personally identifiable information (PII), user IDs, or payment card numbers. Consequently, all counts represent **recorded trip events (`n = 6,032,471`)** rather than unique individuals. The dataset cannot measure repeat trip frequency per casual rider or distinguish local Chicago residents from visiting tourists.
-* **Trip Patterns Do Not Prove Trip Purpose or Ad Receptivity:** Weekday morning and late-afternoon peaks are consistent with routine mobility or commuting, and weekend afternoon peaks are consistent with leisure riding, but trip timestamps alone do not confirm rider motivation or prove optimal advertising exposure times.
-* **Scenario-Provided Profitability Premise & Missing Fare Data:** The premise that annual members are more profitable than casual riders is business context established by the case study scenario, not a financial metric calculated from this dataset. Public trip logs do not include fare schedules, overage charges, or pass sub-types (`single-ride` vs. `full-day` passes).
-* **Incomplete Station Information:** In the cleaned dataset, `21.11%` of start-station records (`start_station_name`, `start_station_id`) and `22.07%` of end-station records (`end_station_name`, `end_station_id`) are missing. To avoid introducing geographic bias, station rankings were excluded from the primary findings and marketing recommendations.
-* **Single-Year Observation Window:** While the 12-month dataset (`August 2025 – July 2026`) captures a complete annual cycle, a single year of historical data does not guarantee that identical monthly or seasonal proportions will repeat in future years.
+## Audit and verification notes
 
----
+This README’s tracked paths were checked against the repository tree. The current published inventory contains the files and exports listed above. A few source artifacts need attention before treating the notebooks as a fully reproducible pipeline: the cleaning notebook has inconsistent saved cell outputs around the final duration-filter sequence, and the Prepare summary’s raw end-station missing-value count differs from the later cleaned-data analysis count. The README uses the documented final cleaning log and the Analyze-phase percentages, and does not present the notebook outputs as freshly rerun.
 
-## 10. Author and Project Credits
+The project’s public data-license terms and a Tableau Public page were not independently verified from a linked external source in the repository. Refer to the source files and data provider for current licensing details.
 
-* **Author:** Data Analyst – Cyclistic Marketing Analytics Case Study Portfolio Project
-* **Case Study Scenario:** Google Data Analytics Professional Certificate (*Case Study 1: How does a bike-share navigate speedy success?*)
-* **Data Source & License:** Historical trip data made available by **Motivate International Inc.** under its public data license.
+## Project credits
+
+- **Case study:** Google Data Analytics Professional Certificate, Case Study 1: *How does a bike-share navigate speedy success?*
+- **Scenario:** Cyclistic, a fictional Chicago bike-share company.
+- **Trip data attribution in project documentation:** Motivate International Inc.
