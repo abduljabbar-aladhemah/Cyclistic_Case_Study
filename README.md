@@ -5,7 +5,7 @@
 
 **Google Data Analytics case study · August 2025–July 2026 · 6,032,471 validated trips**
 
-[Analysis summary](04_Analyze/analysis_summary.md) · [Recommendations](06_Act/recommendations.md) · [Dashboard previews](05_Share/Exports/)
+[Analysis summary](04_Analyze/analysis_summary.md) · [Recommendations](06_Act/recommendations.md) · [Interactive Tableau Executive Story](https://public.tableau.com/views/CyclisticBike-ShareAnalysisAug2025-Jul2026/ExecutiveStory) · [Dashboard previews](05_Share/Exports/)
 
 </div>
 
@@ -91,7 +91,9 @@ The repository does **not** contain the raw monthly CSVs, the full cleaned CSV, 
 
 ## Tableau dashboards
 
-**There are two dashboards documented in the repository—not six.** The workbook and Share-phase notes identify the actual titles below. The packaged workbook is stored in GitHub; a Tableau Public URL for this project could not be verified, so no external interactive-view link is claimed. Open the packaged workbook in Tableau to explore its filters and dashboards.
+**[Explore the Interactive Tableau Dashboard](https://public.tableau.com/views/CyclisticBike-ShareAnalysisAug2025-Jul2026/ExecutiveStory)**
+
+This user-provided Tableau Public URL is presented as the project's interactive **Executive Story**. The published workbook and exact page identity could not be independently confirmed through the available URL-search verification; please test the link in a browser before relying on it as a live portfolio destination. The repository also includes the packaged workbook and two static dashboard previews below.
 
 1. **Cyclistic Rider Behavior Overview** — compares trip totals and rider share, average duration, duration bands, and weekday/weekend usage. [View PNG preview](05_Share/Exports/dashboard_1_behavior_overview.png).
 2. **When Do Riders Use Cyclistic?** — compares hourly, seasonal, and day-by-hour patterns. [View PNG preview](05_Share/Exports/dashboard_2_temporal_patterns.png).
